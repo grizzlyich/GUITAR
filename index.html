@@ -1,0 +1,95 @@
+<!-- index.html: разметка веб-приложения «Генератор риффов» с панелью настроек, грифом, табулатурой и избранным. -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор риффов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Guitar practice lab</p>
+        <h1>Генератор риффов</h1>
+        <p class="hero__text">Создавайте риффы под стиль, тональность и уровень, смотрите аппликатуру на грифе и слушайте результат с метрономом.</p>
+      </div>
+      <div class="status-card" aria-live="polite">
+        <span>Сейчас играет</span>
+        <strong id="playStatus">Остановлено</strong>
+      </div>
+    </header>
+
+    <section class="control-panel" aria-label="Панель настроек генератора">
+      <label>
+        <span>Стиль</span>
+        <select id="styleSelect">
+          <option value="rock">Рок</option>
+          <option value="blues">Блюз</option>
+          <option value="metal">Металл</option>
+          <option value="funk">Фанк</option>
+          <option value="reggae">Регги</option>
+          <option value="punk">Панк</option>
+        </select>
+      </label>
+
+      <fieldset class="key-picker">
+        <legend>Тональность</legend>
+        <select id="rootSelect" aria-label="Основная нота">
+          <option>C</option><option>C#</option><option>D</option><option>D#</option><option>E</option><option>F</option>
+          <option>F#</option><option>G</option><option>G#</option><option>A</option><option>A#</option><option>B</option>
+        </select>
+        <select id="modeSelect" aria-label="Лад">
+          <option value="minor">Минор</option>
+          <option value="major">Мажор</option>
+        </select>
+      </fieldset>
+
+      <label class="tempo-control">
+        <span>Темп: <strong id="tempoValue">120</strong> BPM</span>
+        <input id="tempoRange" type="range" min="60" max="200" value="120">
+      </label>
+
+      <fieldset class="difficulty-picker">
+        <legend>Сложность</legend>
+        <label><input type="radio" name="difficulty" value="beginner" checked> Начальный</label>
+        <label><input type="radio" name="difficulty" value="intermediate"> Средний</label>
+        <label><input type="radio" name="difficulty" value="advanced"> Продвинутый</label>
+      </fieldset>
+
+      <button id="generateBtn" class="primary-btn">Сгенерировать рифф</button>
+    </section>
+
+    <section class="stage">
+      <div class="stage__header">
+        <div>
+          <h2 id="riffTitle">Новый рифф</h2>
+          <p id="riffMeta">Выберите настройки и нажмите генерацию.</p>
+        </div>
+        <button id="favoriteBtn" class="ghost-btn">Сохранить в Избранное</button>
+      </div>
+
+      <div id="fretboard" class="fretboard" aria-label="Виртуальный гриф гитары"></div>
+      <div id="tab" class="tab" aria-label="Табулатура текущего риффа"></div>
+
+      <div class="transport" aria-label="Управление воспроизведением">
+        <button id="playBtn">Воспроизвести</button>
+        <button id="pauseBtn">Пауза</button>
+        <button id="stopBtn">Остановить</button>
+        <button id="midiBtn">Экспорт в MIDI</button>
+      </div>
+    </section>
+
+    <section class="favorites-section">
+      <div class="section-title">
+        <h2>Избранное</h2>
+        <p>Риффы сохраняются в localStorage вашего браузера.</p>
+      </div>
+      <div id="favoritesList" class="favorites-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
